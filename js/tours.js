@@ -1,16 +1,12 @@
-import { escapeHtml, siteUrl } from "./site.js";
-import { getLanguage, localize, localizeLanguages, setMetadata, setStructuredData, t, updateBreadcrumbStructuredData } from "./translations.js";
+import { escapeHtml } from "./site.js";
+import { getLanguage, localize, localizeLanguages, t } from "./translations.js";
 import { renderImage } from "./media.js";
 import { tourWhatsAppUrl } from "./whatsapp.js";
 import { isValidGroupPrice } from "./data.js";
 
 const h = escapeHtml;
 
-function experienceUrl(tour) {
-  const url = new URL(siteUrl("experience/"));
-  url.searchParams.set("slug", tour.slug);
-  return url.href;
-}
+export const experiencePath = (tour) => `experience/${tour.slug}/`;
 
 function formatPrice(tour, amount) {
   if (typeof amount !== "number" || !Number.isFinite(amount) || amount < 0 ||
@@ -61,66 +57,52 @@ function categoryName(catalog, id) {
   return localize(catalog.categories.find((category) => category.id === id)?.name) || t("common.experience");
 }
 
-export function tourCard(tour, catalog) {
+function tourCard(tour, catalog, base, siteUrl) {
   const title = localize(tour.title);
   const description = localize(tour.shortDescription);
   const prices = priceLabels(tour);
   const images = Array.isArray(tour.images) ? tour.images : [];
+  const href = h(siteUrl(experiencePath(tour)));
   return `<article class="tour-card">
-    <a class="tour-card-image" href="${h(experienceUrl(tour))}" aria-label="${h(t("tour.viewNamed", { title }))}">${renderImage(images[0], t("tour.photoAlt", { title }))}</a>
+    <a class="tour-card-image" href="${href}" aria-label="${h(t("tour.viewNamed", { title }))}">${renderImage(images[0], t("tour.photoAlt", { title }), base)}</a>
     <div class="tour-card-body">
       <p class="card-kicker">${h(categoryName(catalog, tour.category))}</p>
-      <h3><a href="${h(experienceUrl(tour))}">${h(title)}</a></h3>
+      <h3><a href="${href}">${h(title)}</a></h3>
       ${description ? `<p class="tour-card-description">${h(description)}</p>` : ""}
       <div class="tour-card-meta"><span>${h(t("tour.duration"))}: ${h(valueOrPending(tour.duration))}</span><span>${h(t("tour.departure"))}: ${h(valueOrPending(tour.departureLocation))}</span><span>${h(t("tour.capacity"))}: ${h(capacityLabel(tour))}</span><span>${h(t("tour.languages"))}: ${h(localizeLanguages(tour.languages) || t("common.toBeConfirmed"))}</span></div>
       ${prices.length ? `<p class="tour-card-price">${prices.map((price, index) => `<span>${index === 0 ? `${h(t("tour.price"))}: ` : ""}${h(price)}</span>`).join("")}</p>` : ""}
-      <a class="text-link" href="${h(experienceUrl(tour))}"><span>${h(t("tour.viewDetails"))}</span><span aria-hidden="true">→</span></a>
+      <a class="text-link" href="${href}"><span>${h(t("tour.viewDetails"))}</span><span aria-hidden="true">→</span></a>
     </div>
   </article>`;
-}
-
-function warning(catalog) {
-  return catalog.issues.length ? `<p class="info-band catalog-warning" role="status">${h(t("common.configWarning"))}</p>` : "";
 }
 
 function emptyState(title, body, linkText, link, heading = "h3") {
   return `<div class="empty-state"><${heading}>${h(title)}</${heading}><p>${h(body)}</p><a class="text-link" href="${h(link)}"><span>${h(linkText)}</span><span aria-hidden="true">→</span></a></div>`;
 }
 
-function tourGrid(tours, catalog) {
-  return `<div class="tour-grid">${tours.map((tour) => tourCard(tour, catalog)).join("")}</div>`;
-}
-
-export function initializeTourViews(catalog) {
+export function renderTourViews(document, catalog, tour, base, siteUrl) {
+  const tourGrid = (items) => `<div class="tour-grid">${items.map((item) => tourCard(item, catalog, base, siteUrl)).join("")}</div>`;
   const featured = document.querySelector("#featured-tours");
   const guide = document.querySelector("#guide-tours");
   const results = document.querySelector("#catalog-results");
   const detail = document.querySelector("#experience-detail");
 
-  function render() {
-    if (featured) {
-      const featuredTours = catalog.tours.filter((tour) => tour.featured === true);
-      const tours = (featuredTours.length ? featuredTours : catalog.tours).slice(0, 3);
-      featured.innerHTML = warning(catalog) + (tours.length
-        ? tourGrid(tours, catalog)
-        : emptyState(t("catalog.featuredEmptyTitle"), t("catalog.featuredEmptyBody"), t("catalog.exploreCatalog"), siteUrl("experiences/")));
-    }
-    if (guide) {
-      const tours = catalog.tours.filter((tour) => !guide.dataset.category || tour.category === guide.dataset.category);
-      guide.innerHTML = warning(catalog) + (tours.length
-        ? tourGrid(tours, catalog)
-        : emptyState(t("catalog.emptyTitle"), t("catalog.emptyBody"), t("catalog.learnDelta"), siteUrl("about-delta/")));
-    }
-    if (results) {
-      results.innerHTML = warning(catalog) + (catalog.tours.length
-        ? tourGrid(catalog.tours, catalog)
-        : emptyState(t("catalog.emptyTitle"), t("catalog.emptyBody"), t("catalog.learnDelta"), siteUrl("about-delta/")));
-    }
-    if (detail) renderExperience(detail, catalog);
+  if (featured) {
+    const featuredTours = catalog.tours.filter((item) => item.featured === true);
+    const tours = (featuredTours.length ? featuredTours : catalog.tours).slice(0, 3);
+    featured.innerHTML = tours.length ? tourGrid(tours)
+      : emptyState(t("catalog.featuredEmptyTitle"), t("catalog.featuredEmptyBody"), t("catalog.exploreCatalog"), siteUrl("experiences/"));
   }
-
-  document.addEventListener("languagechange", render);
-  render();
+  if (guide) {
+    const tours = catalog.tours.filter((item) => !guide.dataset.category || item.category === guide.dataset.category);
+    guide.innerHTML = tours.length ? tourGrid(tours)
+      : emptyState(t("catalog.emptyTitle"), t("catalog.emptyBody"), t("catalog.learnDelta"), siteUrl("about-delta/"));
+  }
+  if (results) {
+    results.innerHTML = catalog.tours.length ? tourGrid(catalog.tours)
+      : emptyState(t("catalog.emptyTitle"), t("catalog.emptyBody"), t("catalog.learnDelta"), siteUrl("about-delta/"));
+  }
+  if (detail) renderExperience(detail, catalog, tour, base, siteUrl);
 }
 
 function renderList(items, ordered = false) {
@@ -146,15 +128,7 @@ function detailSection(title, content) {
   return `<section><h2>${h(title)}</h2>${content}</section>`;
 }
 
-function renderExperience(element, catalog) {
-  const slug = new URLSearchParams(window.location.search).get("slug");
-  const tour = catalog.tours.find((item) => item.slug === slug);
-  if (!tour) {
-    setMetadata({ indexable: false });
-    setStructuredData("tour", null);
-    element.innerHTML = `<section class="content-section"><div class="container">${warning(catalog)}${emptyState(t("tour.notFoundTitle"), t("tour.notFoundBody"), t("tour.backToCatalog"), siteUrl("experiences/"), "h1")}</div></section>`;
-    return;
-  }
+function renderExperience(element, catalog, tour, base, siteUrl) {
   const operator = catalog.operators.find((item) => item.id === tour.operatorId);
   const title = localize(tour.title);
   const description = localize(tour.shortDescription) || localize(tour.description) || t("tour.defaultDescription", { title });
@@ -175,13 +149,6 @@ function renderExperience(element, catalog) {
     ? `<div class="faq-list">${faqs.map((item) => `<details><summary><span>${h(localize(item.question))}</span><span class="faq-icon" aria-hidden="true">+</span></summary><p>${h(localize(item.answer))}</p></details>`).join("")}</div>`
     : `<p>${h(t("common.toBeConfirmed"))}</p>`;
 
-  setMetadata({ title: `${title} | Tigre Delta Experiences`, description, canonical: experienceUrl(tour), indexable: true });
-  setStructuredData("tour", {
-    "@context": "https://schema.org",
-    "@type": "TouristTrip",
-    name: title,
-    description,
-  });
   element.innerHTML = `
     <section class="page-hero"><div class="container">
       <nav class="breadcrumbs" aria-label="${h(t("common.breadcrumb"))}"><a href="${h(siteUrl())}">${h(t("nav.home"))}</a><span aria-hidden="true">/</span><a href="${h(siteUrl("experiences/"))}">${h(t("nav.experiences"))}</a><span aria-hidden="true">/</span><span aria-current="page">${h(title)}</span></nav>
@@ -190,15 +157,15 @@ function renderExperience(element, catalog) {
     </div></section>
     <section class="content-section"><div class="container detail-layout">
       <div class="detail-main prose">
-        <div class="detail-gallery">${images.length ? images.map((image, index) => renderImage(image, t("tour.photoAlt", { title }), index === 0)).join("") : '<div class="image-placeholder" aria-hidden="true">Tigre Delta</div>'}</div>
+        <div class="detail-gallery">${images.length ? images.map((image, index) => renderImage(image, t("tour.photoAlt", { title }), base, index === 0)).join("") : '<div class="image-placeholder" aria-hidden="true">Tigre Delta</div>'}</div>
         ${detailSection(t("tour.overview"), `<p>${h(valueOrPending(tour.description))}</p>`)}
-        ${detailSection(t("tour.highlights"), renderList(tour.highlights))}
-        ${detailSection(t("tour.itinerary"), renderList(tour.itinerary, true))}
-        ${detailSection(t("tour.included"), renderList(tour.included))}
-        ${detailSection(t("tour.excluded"), renderList(tour.excluded))}
-        ${detailSection(t("tour.meeting"), `<p>${h(valueOrPending(tour.meetingPoint))}</p>`)}
-        ${detailSection(t("tour.cancellation"), `<p>${h(valueOrPending(tour.cancellationPolicy))}</p>`)}
-        ${detailSection(t("tour.faq"), faqMarkup)}
+        ${tour.highlights?.length ? detailSection(t("tour.highlights"), renderList(tour.highlights)) : ""}
+        ${tour.itinerary?.length ? detailSection(t("tour.itinerary"), renderList(tour.itinerary, true)) : ""}
+        ${tour.included?.length ? detailSection(t("tour.included"), renderList(tour.included)) : ""}
+        ${tour.excluded?.length ? detailSection(t("tour.excluded"), renderList(tour.excluded)) : ""}
+        ${localize(tour.meetingPoint) ? detailSection(t("tour.meeting"), `<p>${h(localize(tour.meetingPoint))}</p>`) : ""}
+        ${localize(tour.cancellationPolicy) ? detailSection(t("tour.cancellation"), `<p>${h(localize(tour.cancellationPolicy))}</p>`) : ""}
+        ${faqs.length ? detailSection(t("tour.faq"), faqMarkup) : ""}
       </div>
       <aside class="booking-panel" aria-label="${h(t("tour.booking"))}">
         <h2>${h(t("tour.booking"))}</h2>
@@ -206,5 +173,4 @@ function renderExperience(element, catalog) {
         ${booking ? `<a class="button button-dark" href="${h(booking)}" target="_blank" rel="noopener noreferrer"><span>${h(bookingLabel)}</span><span aria-hidden="true">↗</span></a><p class="form-note">${h(t("tour.bookingNote"))}</p>` : `<p class="form-note">${h(t("tour.contactPending"))}</p>`}
       </aside>
     </div></section>`;
-  updateBreadcrumbStructuredData();
 }

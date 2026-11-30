@@ -2,6 +2,9 @@
   "name": "tigre-delta-experiences",
   "private": true,
   "type": "module",
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
   "scripts": {
     "test": "node --test",
     "seo": "node scripts/configure-seo.mjs"

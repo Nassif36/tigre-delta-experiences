@@ -4,7 +4,7 @@ Sitio estático en HTML, CSS y JavaScript, sin frameworks ni servidor de aplicac
 
 ## Arquitectura y diseño
 
-Las páginas HTML aportan contenido semántico; `css/styles.css` reúne el sistema visual adaptable y sus variables; `js/` contiene módulos reutilizables para navegación, traducciones, catálogo, perfiles y consultas. Los contenidos editables están en `data/`.
+Las plantillas de `scripts/templates/` y los contenidos de `data/` generan el HTML público. No edites directamente los `index.html` generados. `css/styles.css` reúne el diseño adaptable y `js/` contiene los módulos de navegación, traducción, catálogo y consultas.
 
 La identidad combina azul río, verdes naturales, arena y superficies blancas, con tipografía editorial y fotografías propias. El recorrido de la portada es: navegación, imagen principal y llamada a explorar, introducción al Delta, tarjetas editoriales, experiencias destacadas, presentación del proyecto, preguntas frecuentes y cierre.
 
@@ -24,7 +24,7 @@ Abre `http://127.0.0.1:4173/`. Es necesario usar un servidor HTTP para cargar lo
 - `data/tours.json`: experiencias. Cada una debe tener un `id` y `slug` únicos, una categoría válida y un `operatorId` que coincida con un registro de contacto. Completa los datos confirmados y sus traducciones; deja los datos desconocidos vacíos o en `null`.
 - `data/categories.json`: categorías utilizadas para organizar las experiencias.
 - `data/translations.json`: textos de la interfaz y metadatos en inglés, español, portugués, alemán y francés.
-- `about-us/index.html` y `data/translations.json`: información del negocio en la página About Us.
+- `scripts/templates/about-us.html.in` y `data/translations.json`: información del negocio en la página About Us.
 
 Las tres experiencias incluidas fueron proporcionadas por el propietario; los datos que faltan figuran como pendientes. Cambia `published` a `true` únicamente cuando una experiencia esté confirmada. Una experiencia puede mostrarse mientras los datos de contacto sigan sin publicar: en ese caso se indica que WhatsApp aún no está disponible y no se muestra un enlace de reserva. No se mostrará si sus datos básicos son inválidos o si el responsable de reserva no existe. Solo aparecen precios numéricos con una moneda ISO de tres letras confirmada. No se generan reseñas ni disponibilidad ficticias.
 
@@ -40,17 +40,21 @@ En `languages`, usa `en`, `es`, `pt`, `de` y `fr` para indicar únicamente los i
 
 Las imágenes de una experiencia pueden ser rutas locales como `assets/images/foto.webp` o registros con `src`, `alt` traducido, `width`, `height` y una lista opcional `srcset` de objetos `{ \"src\": \"...\", \"width\": 480 }`. Se admiten imágenes HTTPS externas.
 
-Las fichas utilizan `experience/?slug=...`: esta forma permite añadir contenido desde JSON en un alojamiento estático sin reglas de servidor ni páginas HTML por idioma.
+Cada ficha tiene una URL estable, por ejemplo `/es/experience/one-hour-delta-boat-tour/`. Los enlaces antiguos `experience/?slug=...` siguen llevando a la ficha cuando se permite JavaScript; sin él se ofrece un listado de enlaces.
 
-## SEO antes de publicar
+## Generar y verificar el sitio público
 
-El dominio público todavía no fue proporcionado. El `sitemap.xml`, `robots.txt`, las URL canónicas y las etiquetas Open Graph iniciales están configurados para la vista local. **Antes de publicar**, ejecuta con el dominio real y vuelve a hacerlo cuando cambie el catálogo:
+El dominio es **https://tigredeltaexperiences.com/**. El generador lo lee de `CNAME`; la vista local no necesita cambiarlo. Con Node.js 18 o posterior, instala las dependencias de desarrollo una vez y regenera tras editar el catálogo, las traducciones, las plantillas o los módulos de renderizado:
 
 ```powershell
-node scripts\configure-seo.mjs https://tu-dominio-real
+npm ci
+npm run seo
+npm test
 ```
 
-El comando actualiza las URL canónicas y Open Graph, genera un sitemap con las páginas y fichas publicadas, y configura `robots.txt`. No admite dominios de ejemplo; usa HTTPS para el sitio público. Si el sitio se aloja en una subcarpeta, el `robots.txt` debe estar disponible también en la raíz del dominio.
+Publica los HTML generados junto con `robots.txt`, `sitemap.xml`, los módulos y los recursos. El sitio no necesita Node en producción. La raíz conserva el inglés; `/es/`, `/pt/`, `/de/` y `/fr/` sirven HTML traducido sin depender del navegador. La URL determina el idioma; el selector y los enlaces del pie llevan a la misma página en el idioma elegido. Cada página indexable declara su propia canónica y las versiones equivalentes con `hreflang`. El sitemap incluye únicamente páginas públicas y fichas publicadas. Una ficha retirada se elimina al regenerar: publica también las eliminaciones.
+
+Después de publicar, verifica la propiedad de dominio en [Google Search Console](https://search.google.com/search-console/) y envía `https://tigredeltaexperiences.com/sitemap.xml`. Inspecciona la portada en español y una ficha para confirmar que Google recibe el HTML, puede indexarlo y reconoce la canónica. Revisa impresiones, clics y consultas por página a medida que se acumulen datos. No se necesitan credenciales ni etiquetas de verificación ficticias en el repositorio.
 
 Las páginas específicas de kayak, experiencias isleñas y paseos privados no se publicaron porque esas actividades no están confirmadas. Pueden añadirse cuando exista una oferta real.
 

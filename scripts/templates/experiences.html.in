@@ -1,0 +1,20 @@
+<body data-page="experiences">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <div id="site-header"></div>
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumb"><a href="../" data-i18n="nav.home">Home</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="nav.experiences">Experiences</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="catalog.eyebrow">THE DELTA, YOUR WAY</span></p>
+          <h1 class="page-title"><span data-i18n="catalog.title1">Find your</span> <em data-i18n="catalog.title2">Delta experience.</em></h1>
+          <p class="page-lede" data-i18n="catalog.intro">Thoughtfully selected experiences, connected to the waterways and people of Tigre. Each listing is shared once its details are confirmed.</p>
+        </div>
+      </section>
+      <section class="content-section">
+        <div class="container">
+          <div id="catalog-results" aria-live="polite"><p class="loading" data-i18n="common.loading">Loading experiences…</p></div>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+  </body>

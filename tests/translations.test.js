@@ -12,18 +12,8 @@ test("every interface key and interpolation is available in all five languages",
   for (const language of ["es", "pt", "de", "fr"]) {
     assert.deepEqual(Object.keys(dictionaries[language]).sort(), Object.keys(dictionaries.en).sort(), `${language} must have the complete translation key set`);
   }
-  const directories = await readdir(root, { withFileTypes: true });
-  const htmlFiles = [join(root, "index.html")];
-  for (const entry of directories) {
-    if (!entry.isDirectory()) continue;
-    const path = join(root, entry.name, "index.html");
-    try {
-      await readFile(path, "utf8");
-      htmlFiles.push(path);
-    } catch (error) {
-      if (error.code !== "ENOENT") throw error;
-    }
-  }
+  const templates = join(root, "scripts", "templates");
+  const htmlFiles = (await readdir(templates)).filter(file => file.endsWith(".html.in")).map(file => join(templates, file));
   const jsFiles = (await readdir(join(root, "js"))).filter((file) => file.endsWith(".js")).map((file) => join(root, "js", file));
   for (const file of [...htmlFiles, ...jsFiles]) {
     const content = await readFile(file, "utf8");

@@ -5,11 +5,11 @@
     "category": "boat-tours",
     "operatorId": "operator-01",
     "title": {
-      "en": "Experience 1: One-Hour Delta Boat Tour",
-      "es": "Experiencia 1: paseo de una hora por el Delta",
-      "pt": "Experiência 1: passeio de uma hora pelo Delta",
-      "de": "Erlebnis 1: Einstündige Bootstour im Delta",
-      "fr": "Expérience 1 : sortie d’une heure en bateau dans le delta"
+      "en": "One-hour boat tour of the Tigre Delta",
+      "es": "Paseo de una hora en lancha por el Delta de Tigre",
+      "pt": "Passeio de barco de uma hora pelo Delta do Tigre",
+      "de": "Einstündige Bootstour im Tigre-Delta",
+      "fr": "Balade d’une heure en bateau dans le delta du Tigre"
     },
     "shortDescription": {
       "en": "Explore the rivers of the Tigre Delta and return to Tigre city on a one-hour boat tour.",
@@ -117,11 +117,11 @@
     "category": "boat-tours",
     "operatorId": "operator-01",
     "title": {
-      "en": "Experience 2: Boat Ride & Island Lunch",
-      "es": "Experiencia 2: paseo y almuerzo en la isla",
-      "pt": "Experiência 2: passeio e almoço na ilha",
-      "de": "Erlebnis 2: Bootsfahrt und Mittagessen auf der Insel",
-      "fr": "Expérience 2 : balade en bateau et déjeuner sur l’île"
+      "en": "Tigre Delta boat ride and island lunch",
+      "es": "Paseo en lancha con almuerzo en una isla del Delta de Tigre",
+      "pt": "Passeio de barco com almoço em uma ilha do Delta do Tigre",
+      "de": "Bootsfahrt im Tigre-Delta mit Mittagessen auf einer Insel",
+      "fr": "Balade en bateau et déjeuner sur une île du delta du Tigre"
     },
     "shortDescription": {
       "en": "A 30-minute boat ride, lunch and dessert at an island stop, and a return to Tigre city.",
@@ -147,7 +147,9 @@
     "duration": {
       "en": "2 / 3 hours",
       "es": "2 a 3 horas",
-      "pt": "2 a 3 horas"
+      "pt": "2 a 3 horas",
+      "de": "2 bis 3 Stunden",
+      "fr": "De 2 à 3 heures"
     },
     "departureLocation": { "en": "To be arranged", "es": "A coordinar", "pt": "A combinar", "de": "Wird vereinbart", "fr": "À convenir" },
     "languages": ["en", "es"],
