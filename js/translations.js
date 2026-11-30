@@ -1,6 +1,6 @@
 import { siteRoot, siteUrl } from "./site.js";
 
-const languages = ["en", "es", "pt"];
+const languages = ["en", "es", "pt", "de", "fr"];
 const storageKey = "tigre-delta-language";
 const missingKeys = new Set();
 const untranslatedValues = new WeakSet();
@@ -40,7 +40,10 @@ export function localize(value) {
 
 export function localizeLanguages(values) {
   if (!Array.isArray(values)) return "";
-  const aliases = { en: "en", english: "en", es: "es", spanish: "es", pt: "pt", portuguese: "pt" };
+  const aliases = {
+    en: "en", english: "en", es: "es", spanish: "es", pt: "pt", portuguese: "pt",
+    de: "de", german: "de", deutsch: "de", fr: "fr", french: "fr", français: "fr", francais: "fr",
+  };
   return values.map((value) => {
     const code = typeof value === "string" ? aliases[value.trim().toLowerCase()] : "";
     return code ? t(`language.${code}`) : localize(value);
@@ -163,7 +166,7 @@ export async function initializeTranslations() {
   if (!response.ok) throw new Error(`Could not load translations (HTTP ${response.status}).`);
   dictionary = await response.json();
   if (!languages.every((item) => dictionary[item] && typeof dictionary[item] === "object")) {
-    throw new TypeError("Translations must include English, Spanish and Portuguese dictionaries.");
+    throw new TypeError("Translations must include English, Spanish, Portuguese, German and French dictionaries.");
   }
   try {
     const stored = window.localStorage.getItem(storageKey);

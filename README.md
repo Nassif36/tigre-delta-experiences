@@ -23,20 +23,20 @@ Abre `http://127.0.0.1:4173/`. Es necesario usar un servidor HTTP para cargar lo
 - `data/operators.json`: datos internos para las reservas. Completa el nombre y contacto del responsable; cada registro necesita un `id` único.
 - `data/tours.json`: experiencias. Cada una debe tener un `id` y `slug` únicos, una categoría válida y un `operatorId` que coincida con un registro de contacto. Completa los datos confirmados y sus traducciones; deja los datos desconocidos vacíos o en `null`.
 - `data/categories.json`: categorías utilizadas para organizar las experiencias.
-- `data/translations.json`: textos de la interfaz y metadatos en inglés, español y portugués.
+- `data/translations.json`: textos de la interfaz y metadatos en inglés, español, portugués, alemán y francés.
 - `about-us/index.html` y `data/translations.json`: información del negocio en la página About Us.
 
 Las tres experiencias incluidas fueron proporcionadas por el propietario; los datos que faltan figuran como pendientes. Cambia `published` a `true` únicamente cuando una experiencia esté confirmada. Una experiencia puede mostrarse mientras los datos de contacto sigan sin publicar: en ese caso se indica que WhatsApp aún no está disponible y no se muestra un enlace de reserva. No se mostrará si sus datos básicos son inválidos o si el responsable de reserva no existe. Solo aparecen precios numéricos con una moneda ISO de tres letras confirmada. No se generan reseñas ni disponibilidad ficticias.
 
 Para tarifas por persona, usa `price`, `currency` y `priceUnit: "person"`. Una tarifa grupal puede indicarse como `groupPrice: { "minGuests": 5, "price": 75 }`, en la misma moneda y por persona. Para un precio a acordar sin importe numérico, usa `price: null` y `priceNote` traducido.
 
-Si una experiencia tiene `capacity`, el formulario de consulta limita la cantidad de personas a ese máximo.
+Si una experiencia tiene `capacity`, el formulario de consulta limita la cantidad de personas a ese máximo. Las tres experiencias actuales admiten hasta 14 personas cada una.
 
 El responsable de las consultas generales es el registro `operator-01` en `data/operators.json`; debe estar publicado y tener un número válido en `contact.whatsapp`. Introduce el número internacional con código de país como texto; puede llevar `+`, espacios o guiones. No se mostrará un perfil público. Las consultas pueden enviarse sin seleccionar una experiencia; cuando se elige una, el mensaje incluye su nombre. No realizan pagos ni reservas automáticas.
 
 En una experiencia personalizada, `customInquiry: true` adapta el botón y el mensaje de WhatsApp para que el visitante pueda contar qué desea hacer.
 
-En `languages`, usa `en`, `es` y `pt` (también se aceptan `English`, `Spanish` y `Portuguese`). Para otros idiomas o textos como duración y descripción, proporciona un objeto con sus valores `en`, `es` y `pt`.
+En `languages`, usa `en`, `es`, `pt`, `de` y `fr` para indicar únicamente los idiomas confirmados del guía; también se aceptan sus nombres en inglés o nativo. La interfaz está disponible en esos cinco idiomas. Para textos como duración y descripción, proporciona un objeto con sus valores traducidos; los campos de experiencias que aún no tengan traducción alemana o francesa mostrarán el texto inglés.
 
 Las imágenes de una experiencia pueden ser rutas locales como `assets/images/foto.webp` o registros con `src`, `alt` traducido, `width`, `height` y una lista opcional `srcset` de objetos `{ \"src\": \"...\", \"width\": 480 }`. Se admiten imágenes HTTPS externas.
 

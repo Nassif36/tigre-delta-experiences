@@ -4,7 +4,9 @@
     "name": {
       "en": "Boat tours",
       "es": "Paseos en lancha",
-      "pt": "Passeios de barco"
+      "pt": "Passeios de barco",
+      "de": "Bootstouren",
+      "fr": "Sorties en bateau"
     }
   },
   {
@@ -12,7 +14,9 @@
     "name": {
       "en": "Kayak & nature",
       "es": "Kayak y naturaleza",
-      "pt": "Caiaque e natureza"
+      "pt": "Caiaque e natureza",
+      "de": "Kajak und Natur",
+      "fr": "Kayak et nature"
     }
   },
   {
@@ -20,7 +24,9 @@
     "name": {
       "en": "Island experiences",
       "es": "Experiencias isleñas",
-      "pt": "Experiências nas ilhas"
+      "pt": "Experiências nas ilhas",
+      "de": "Inselerlebnisse",
+      "fr": "Expériences sur les îles"
     }
   },
   {
@@ -28,7 +34,9 @@
     "name": {
       "en": "Fishing & outdoors",
       "es": "Pesca y aire libre",
-      "pt": "Pesca e atividades ao ar livre"
+      "pt": "Pesca e atividades ao ar livre",
+      "de": "Angeln und Aktivitäten im Freien",
+      "fr": "Pêche et activités de plein air"
     }
   }
 ]

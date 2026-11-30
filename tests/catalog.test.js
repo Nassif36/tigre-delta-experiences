@@ -87,6 +87,13 @@ test("the three current experiences are available under boat tours", async () =>
   const catalog = prepareCatalog(tours, operators, categories);
   const boatTours = catalog.tours.filter((item) => item.category === "boat-tours");
   for (const id of ["one-hour-delta-boat-tour", "delta-boat-ride-island-lunch", "custom-delta-island-experience"]) {
-    assert.ok(boatTours.some((item) => item.id === id), `${id} must appear in boat tours`);
+    const currentTour = boatTours.find((item) => item.id === id);
+    assert.ok(currentTour, `${id} must appear in boat tours`);
+    assert.equal(currentTour.capacity, 14, `${id} must allow up to 14 guests`);
+    for (const image of currentTour.images || []) {
+      for (const language of ["en", "es", "pt", "de", "fr"]) {
+        assert.ok(image.alt?.[language], `${id} image must have ${language} alt text`);
+      }
+    }
   }
 });

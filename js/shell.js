@@ -24,6 +24,7 @@ export function renderShell() {
           <label class="sr-only" for="site-language" data-i18n="nav.language">Language</label>
           <select class="language-select" id="site-language">
             <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
+            <option value="de">Deutsch</option><option value="fr">Français</option>
           </select>
           <a class="header-cta" href="${siteUrl("contact/")}" data-i18n="nav.contact">Get in touch ↗</a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu" data-i18n-aria-label="nav.openMenu"><span aria-hidden="true"></span></button>
