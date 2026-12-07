@@ -1,0 +1,35 @@
+# Tigre Delta Experiences
+
+> Tigre Delta Experiences organizes boat experiences in the Tigre Delta, Argentina, near Buenos Aires. This site describes the destination and lists experiences whose details have been published.
+
+## Important context
+
+- Published listings are not live availability. Contact the operator to confirm dates, departure details, prices, and booking arrangements.
+- The site is available in English, Spanish, Portuguese, German, and French.
+
+## Main pages
+
+- [Home](https://tigredeltaexperiences.com/)
+- [Experiences](https://tigredeltaexperiences.com/experiences/)
+- [About the Tigre Delta](https://tigredeltaexperiences.com/about-delta/)
+- [About Tigre Delta Experiences](https://tigredeltaexperiences.com/about-us/)
+- [Contact](https://tigredeltaexperiences.com/contact/)
+- [Tigre Delta boat tours](https://tigredeltaexperiences.com/tigre-delta-boat-tours/)
+
+## Published experiences
+
+- [One-hour boat tour of the Tigre Delta](https://tigredeltaexperiences.com/experience/one-hour-delta-boat-tour/): Explore the rivers of the Tigre Delta and return to Tigre city on a one-hour boat tour.
+- [Tigre Delta boat ride and island lunch](https://tigredeltaexperiences.com/experience/delta-boat-ride-island-lunch/): A 30-minute boat ride, lunch and dessert at an island stop, and a return to Tigre city.
+- [Personalized Boat & Island Experience](https://tigredeltaexperiences.com/experience/custom-delta-island-experience/): Tell us what you would like to do on the island and discuss a personalized boat tour.
+
+## Language versions
+
+- [English](https://tigredeltaexperiences.com/)
+- [Español](https://tigredeltaexperiences.com/es/)
+- [Português](https://tigredeltaexperiences.com/pt/)
+- [Deutsch](https://tigredeltaexperiences.com/de/)
+- [Français](https://tigredeltaexperiences.com/fr/)
+
+## Sitemap
+
+- [XML sitemap](https://tigredeltaexperiences.com/sitemap.xml)

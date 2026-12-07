@@ -23,6 +23,11 @@ test("the published sitemap is crawlable without JavaScript in all five language
   assert.equal(new Set(urls).size, (6 + tours.length) * languages.length);
   assert.equal(urls.length, new Set(urls).size);
   assert.ok((await readFile(join(root, "robots.txt"), "utf8")).includes(`Sitemap: ${base}sitemap.xml`));
+  const llms = await readFile(join(root, "llms.txt"), "utf8");
+  assert.ok(llms.includes(`## Sitemap\n\n- [XML sitemap](${base}sitemap.xml)`));
+  for (const tour of tours) {
+    assert.ok(llms.includes(`[${tour.title.en}](${base}experience/${tour.slug}/)`));
+  }
   const paths = new Set(urls.map(url => new URL(url).pathname));
   const titles = new Set();
   const descriptions = new Set();
@@ -78,8 +83,11 @@ test("generation supports subpaths, excludes drafts and removes withdrawn tour p
   const base = "https://test.invalid/site/";
   await generateSite(fixture, base);
   const urls = await sitemapUrls(fixture);
+  const llms = await readFile(join(fixture, "llms.txt"), "utf8");
   assert.equal(urls.length, 7 * languages.length);
   assert.ok(urls.every(url => url.startsWith(base) && !url.includes(draft.slug)));
+  assert.ok(llms.includes(`${base}experience/${tour.slug}/`));
+  assert.ok(!llms.includes(draft.slug));
   const detail = join(fixture, "experience", tour.slug, "index.html");
   const { window } = new JSDOM(await readFile(detail, "utf8"));
   assert.equal(window.document.querySelector("h1").textContent, tour.title.en);
