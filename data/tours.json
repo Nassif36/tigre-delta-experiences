@@ -51,7 +51,7 @@
     "price": 55,
     "currency": "USD",
     "priceUnit": "person",
-    "groupPrice": { "minGuests": 5, "price": 75 },
+    "groupPrice": { "minGuests": 5, "price": 45 },
     "images": [
       {
         "src": "assets/images/river-bow-960.webp",
@@ -157,7 +157,7 @@
     "price": 100,
     "currency": "USD",
     "priceUnit": "person",
-    "groupPrice": { "minGuests": 5, "price": 100 },
+    "groupPrice": { "minGuests": 5, "price": 75 },
     "images": [
       {
         "src": "assets/images/lunch.jpeg",
